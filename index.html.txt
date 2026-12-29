@@ -1,0 +1,2027 @@
+Index.html
+100%
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>RowDesk Stock</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --radius: 12px;
+      --nav-h: 66px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.4;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.97); }
+
+    /* Sync Bar */
+    .sync-bar {
+      height: 3px;
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+      position: sticky;
+      top: 59px;
+      z-index: 19;
+    }
+    .sync-bar.active {
+      background: #ccfbf1;
+    }
+    .sync-bar.active::after {
+      content: "";
+      display: block;
+      height: 100%;
+      width: 40%;
+      background: var(--primary);
+      animation: slide 0.9s linear infinite;
+    }
+    @keyframes slide {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(260%); }
+    }
+
+    /* Main Content */
+    .main {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 12px 12px calc(var(--nav-h) + env(safe-area-inset-bottom) + 18px);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Inputs & Buttons */
+    label.field-lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 11px;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--primary);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    .field { margin-bottom: 10px; }
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .row-flex > input { flex: 1; min-width: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.08s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-dark); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 10px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    /* Scan Action Bar */
+    .scan-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* Search Suggestions Dropdown */
+    .suggest-list {
+      margin-top: 6px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      max-height: 220px;
+      overflow-y: auto;
+      background: var(--surface);
+    }
+    .suggest-item {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .suggest-item:last-child { border-bottom: none; }
+    .suggest-item:active { background: var(--surface-alt); }
+    .s-name { font-weight: 600; font-size: 14px; }
+    .s-meta { font-size: 12px; color: var(--muted); }
+    .s-price { font-weight: 700; color: var(--primary); white-space: nowrap; }
+
+    /* Cart Rows */
+    .cart-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-row:last-child { border-bottom: none; }
+    .cart-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 7px;
+    }
+    .cart-name { font-weight: 600; font-size: 14px; }
+    .cart-sub { font-size: 12px; color: var(--muted); }
+    .cart-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .qty-btn {
+      width: 38px;
+      height: 36px;
+      border: none;
+      background: var(--surface-alt);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .qty-val {
+      min-width: 44px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 0 4px;
+    }
+    .price-edit {
+      width: 82px !important;
+      min-height: 36px !important;
+      padding: 4px 7px !important;
+      font-size: 13px !important;
+      text-align: right;
+    }
+
+    /* Totals */
+    .tot-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+    .tot-grand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      padding-top: 8px;
+      margin-top: 8px;
+      border-top: 2px dashed var(--border);
+    }
+
+    /* Stats & Chips */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-val { font-size: 18px; font-weight: 800; }
+    .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    .chip-row {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+    }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Inventory Items */
+    .inv-item {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .inv-item:last-child { border-bottom: none; }
+    .inv-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .inv-title { font-weight: 700; font-size: 15px; }
+    .inv-code { font-size: 12px; color: var(--muted); font-family: monospace; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-ok { background: #dcfce7; color: #166534; }
+    .b-low { background: #fef3c7; color: #92400e; }
+    .b-out { background: #fee2e2; color: #991b1b; }
+    .inv-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .banner {
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .banner.new {
+      background: #eff6ff;
+      color: #1e40af;
+      border-color: #bfdbfe;
+    }
+
+    /* History Items */
+    .hist-item {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .hist-item:last-child { border-bottom: none; }
+    .hist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .hist-amt { font-size: 16px; font-weight: 800; color: var(--primary); }
+    .hist-summary { font-size: 12px; color: var(--muted); margin: 4px 0 8px; }
+
+    /* Empty State */
+    .empty {
+      text-align: center;
+      padding: 22px 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-btn svg { width: 22px; height: 22px; }
+    .nav-btn.active { color: var(--primary); }
+    .nav-badge {
+      position: absolute;
+      top: 7px;
+      right: calc(50% - 22px);
+      background: var(--danger);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.72);
+      padding: 14px;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 15px;
+      max-height: 92vh;
+      max-height: 92dvh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .modal-title { font-size: 16px; font-weight: 800; }
+
+    #scannerReader {
+      width: 100%;
+      min-height: 240px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .scan-status {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+    .scan-last {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      color: #065f46;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+
+    /* Receipt Preview */
+    .receipt-pre {
+      background: var(--surface-alt);
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0 0 12px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 60;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: 90vw;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast.ok { background: #065f46; }
+    .toast.err { background: #991b1b; }
+
+    /* Print Thermal Receipt */
+    #printArea { display: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 80mm;
+        padding: 10px;
+        font-family: monospace;
+        font-size: 12px;
+        white-space: pre-wrap;
+        color: #000;
+        background: #fff;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden file input & off-screen DOM node for reliable photo barcode scanning -->
+  <input id="photoScanInput" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;" />
+  <div id="fileScannerHidden" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"></div>
+  <div id="printArea"></div>
+  <div id="toast" class="toast"></div>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">RD</div>
+      <div class="brand-text">
+        <div id="shopNameTitle" class="brand-title">RowDesk Store</div>
+        <div id="syncLabel" class="brand-sub">Syncing inventory...</div>
+      </div>
+    </div>
+    <button id="btnRefresh" class="icon-btn" type="button">Sync</button>
+  </header>
+  <div id="syncBar" class="sync-bar"></div>
+
+  <main class="main">
+
+    <!-- ==================== TAB 1: BILLING (POS) ==================== -->
+    <section id="tab-bill" class="tab-panel active">
+      <div class="card">
+        <div class="card-title">
+          <span>Scan or Add Item</span>
+          <span id="billItemHint" style="font-size:12px;color:var(--muted);font-weight:600;">Ready</span>
+        </div>
+
+        <div class="scan-bar">
+          <button id="btnBillLiveScan" class="btn btn-primary" type="button">
+            Live Barcode Scan
+          </button>
+          <button id="btnBillPhotoScan" class="btn btn-outline" type="button">
+            Photo Scan
+          </button>
+        </div>
+
+        <div class="row-flex">
+          <input id="billBarcodeInput" type="text" placeholder="Type barcode or product name..." autocomplete="off" />
+          <button id="btnBillAddManual" class="btn btn-outline" type="button" style="min-height:44px;">Add</button>
+        </div>
+        <div id="billSuggest" class="suggest-list" style="display:none;"></div>
+      </div>
+
+      <!-- Cart -->
+      <div class="card">
+        <div class="card-title">
+          <span>Current Bill</span>
+          <button id="btnClearCart" class="btn btn-danger btn-sm" type="button" style="display:none;">Clear</button>
+        </div>
+        <div id="billCartList">
+          <div class="empty">Scan a barcode or search above to build the bill.</div>
+        </div>
+      </div>
+
+      <!-- Customer & Totals -->
+      <div class="card">
+        <div class="grid-2 field">
+          <div>
+            <label class="field-lbl" for="billCustPhone">Customer WhatsApp (10-digit)</label>
+            <input id="billCustPhone" type="tel" inputmode="numeric" placeholder="9876543210" maxlength="18" />
+          </div>
+          <div>
+            <label class="field-lbl" for="billCustName">Customer Name (opt.)</label>
+            <input id="billCustName" type="text" placeholder="Walk-in" />
+          </div>
+        </div>
+
+        <div class="grid-3 field">
+          <div>
+            <label class="field-lbl" for="billDiscountVal">Discount (<span id="curSym1">₹</span>)</label>
+            <input id="billDiscountVal" type="number" min="0" step="0.01" value="0" />
+          </div>
+          <div>
+            <label class="field-lbl" for="billTaxPct">GST (%)</label>
+            <input id="billTaxPct" type="number" min="0" max="100" step="0.5" value="0" />
+          </div>
+          <div>
+            <label class="field-lbl" for="billPayMode">Payment</label>
+            <select id="billPayMode">
+              <option value="UPI">UPI</option>
+              <option value="Cash">Cash</option>
+              <option value="Card">Card</option>
+              <option value="Khata">Khata / Credit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tot-line"><span>Subtotal</span><span id="billSubtotal" class="num">₹0.00</span></div>
+        <div class="tot-line"><span>Discount</span><span id="billDiscountShow" class="num">-₹0.00</span></div>
+        <div class="tot-line"><span>GST</span><span id="billTaxShow" class="num">₹0.00</span></div>
+        <div class="tot-grand"><span>TOTAL</span><span id="billGrandTotal" class="num">₹0.00</span></div>
+
+        <div style="margin-top:12px;">
+          <button id="btnCheckout" class="btn btn-wa btn-block" type="button">
+            Save Bill &amp; Ready WhatsApp Receipt
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: STOCK / INVENTORY ==================== -->
+    <section id="tab-stock" class="tab-panel">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div id="stkStatsTotal" class="stat-val num">0</div>
+          <div class="stat-lbl">Items</div>
+        </div>
+        <div class="stat-card">
+          <div id="stkStatsLow" class="stat-val num" style="color:var(--warn);">0</div>
+          <div class="stat-lbl">Low Stock</div>
+        </div>
+        <div class="stat-card">
+          <div id="stkStatsOut" class="stat-val num" style="color:var(--danger);">0</div>
+          <div class="stat-lbl">Out</div>
+        </div>
+      </div>
+
+      <!-- Add / Restock Form -->
+      <div class="card">
+        <div class="card-title">
+          <span id="stkFormTitle">Add / Restock Product</span>
+          <button id="btnStkReset" class="btn btn-outline btn-sm" type="button">Reset</button>
+        </div>
+
+        <div class="scan-bar">
+          <button id="btnStkLiveScan" class="btn btn-primary" type="button">
+            Scan Barcode
+          </button>
+          <button id="btnStkPhotoScan" class="btn btn-outline" type="button">
+            Photo Scan
+          </button>
+        </div>
+
+        <div id="stkBanner" class="banner" style="display:none;"></div>
+
+        <div class="field">
+          <label class="field-lbl" for="stkBarcode">Barcode (leave blank for loose item SKU)</label>
+          <div class="row-flex">
+            <input id="stkBarcode" type="text" placeholder="e.g. 8901058852424" autocomplete="off" />
+            <button id="btnStkLookup" class="btn btn-outline" type="button" style="min-height:44px;">Check</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-lbl" for="stkName">Product Name *</label>
+          <input id="stkName" type="text" placeholder="e.g. Asian Paints Primer 1L" />
+        </div>
+
+        <div class="grid-2 field">
+          <div>
+            <label class="field-lbl" for="stkCategory">Category</label>
+            <input id="stkCategory" type="text" placeholder="General" list="catSuggestions" />
+            <datalist id="catSuggestions">
+              <option value="Paints"></option>
+              <option value="Pipes"></option>
+              <option value="Cement"></option>
+              <option value="Hardware"></option>
+              <option value="Grocery"></option>
+              <option value="Dairy"></option>
+              <option value="Beverages"></option>
+            </datalist>
+          </div>
+          <div>
+            <label class="field-lbl" for="stkUnit">Unit</label>
+            <select id="stkUnit">
+              <option value="pcs">pcs</option>
+              <option value="pkt">pkt</option>
+              <option value="kg">kg</option>
+              <option value="g">g</option>
+              <option value="L">L</option>
+              <option value="bag">bag</option>
+              <option value="box">box</option>
+              <option value="mtr">mtr</option>
+              <option value="ft">ft</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2 field">
+          <div>
+            <label class="field-lbl" for="stkCost">Cost Price (<span id="curSym2">₹</span>)</label>
+            <input id="stkCost" type="number" min="0" step="0.01" placeholder="0" />
+          </div>
+          <div>
+            <label class="field-lbl" for="stkPrice">Selling Price (<span id="curSym3">₹</span>) *</label>
+            <input id="stkPrice" type="number" min="0" step="0.01" placeholder="0" />
+          </div>
+        </div>
+
+        <div class="grid-2 field">
+          <div>
+            <label class="field-lbl" id="stkQtyLabel" for="stkQty">Opening Stock Qty</label>
+            <input id="stkQty" type="number" step="0.01" value="1" />
+          </div>
+          <div>
+            <label class="field-lbl" for="stkMin">Low Stock Alert</label>
+            <input id="stkMin" type="number" min="0" step="1" value="5" />
+          </div>
+        </div>
+
+        <div id="stkModeWrap" class="field" style="display:none;">
+          <label class="field-lbl" for="stkMode">Stock Update Mode</label>
+          <select id="stkMode">
+            <option value="add_stock">Add Qty to existing stock (Restock +)</option>
+            <option value="set_stock">Replace with exact stock count</option>
+          </select>
+        </div>
+
+        <button id="btnSaveProduct" class="btn btn-primary btn-block" type="button">
+          Save Product to Stock
+        </button>
+      </div>
+
+      <!-- Inventory List -->
+      <div class="card">
+        <div class="card-title">
+          <span>Inventory List</span>
+          <button id="btnExportCsv" class="btn btn-outline btn-sm" type="button">Export CSV</button>
+        </div>
+        <div class="field">
+          <input id="stkSearch" type="search" placeholder="Search name, barcode, category..." />
+        </div>
+        <div class="chip-row" id="stkFilterChips">
+          <button class="chip active" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="low" type="button">Low Stock</button>
+          <button class="chip" data-filter="out" type="button">Out of Stock</button>
+        </div>
+        <div id="stkList"><div class="empty">Loading inventory...</div></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: BILL HISTORY ==================== -->
+    <section id="tab-history" class="tab-panel">
+      <div class="stats-row" style="grid-template-columns:1fr 1fr;">
+        <div class="stat-card">
+          <div id="histTodayCount" class="stat-val num">0</div>
+          <div class="stat-lbl">Bills (Recent)</div>
+        </div>
+        <div class="stat-card">
+          <div id="histTodayTotal" class="stat-val num" style="color:var(--primary);">₹0</div>
+          <div class="stat-lbl">Total Sales</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Recent Bills</span></div>
+        <div class="field">
+          <input id="histSearch" type="search" placeholder="Search bill no, phone, customer..." />
+        </div>
+        <div id="histList"><div class="empty">No bills yet.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button id="nav-bill" class="nav-btn active" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg>
+      <span>Bill</span>
+      <span id="navCartBadge" class="nav-badge" style="display:none;">0</span>
+    </button>
+    <button id="nav-stock" class="nav-btn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg>
+      <span>Stock</span>
+    </button>
+    <button id="nav-history" class="nav-btn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Bills</span>
+    </button>
+  </nav>
+
+  <!-- Live Scanner Modal -->
+  <div id="scannerModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div id="scannerModeTitle" class="modal-title">Scan Barcode</div>
+        <button id="btnCloseScanner" class="btn btn-outline btn-sm" type="button">Done</button>
+      </div>
+      <div id="scannerReader"></div>
+      <div id="scannerLastScan" class="scan-last"></div>
+      <div id="scannerStatus" class="scan-status">Point camera steadily at barcode.</div>
+      <div style="margin-top:10px;display:flex;gap:8px;">
+        <label id="btnPhotoFallbackInModal" for="photoScanInput" class="btn btn-primary btn-block" style="cursor:pointer;">
+          Use Photo Scan (Works on Every Phone)
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt / WhatsApp Modal -->
+  <div id="receiptModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title">Receipt <span id="rcptBillNo"></span></div>
+        <button id="btnCloseReceipt" class="btn btn-outline btn-sm" type="button">Close</button>
+      </div>
+      <pre id="rcptPreview" class="receipt-pre"></pre>
+      <div class="field">
+        <label class="field-lbl" for="rcptPhoneEdit">Customer WhatsApp Number (change anytime)</label>
+        <input id="rcptPhoneEdit" type="tel" inputmode="numeric" placeholder="Leave blank to pick contact in WhatsApp" maxlength="18" />
+      </div>
+      <a id="rcptWaLink" class="btn btn-wa btn-block" href="#" target="_blank" rel="noopener noreferrer" style="margin-bottom:8px;">
+        Send Bill on WhatsApp
+      </a>
+      <div class="grid-2">
+        <button id="btnCopyReceipt" class="btn btn-outline" type="button">Copy Text</button>
+        <button id="btnPrintReceipt" class="btn btn-outline" type="button">Print / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barcode Decoding Library -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================== STATE ==================== */
+      const STATE = {
+        config: {
+          SHOP_NAME: 'RowDesk Store',
+          CURRENCY: '₹',
+          COUNTRY_CODE: '91',
+          DEFAULT_TAX_PCT: '0',
+          LOW_STOCK_DEFAULT: '5'
+        },
+        taxInitialized: false,
+        inventory: [],
+        barcodeMap: {},
+        sales: [],
+        cart: [],
+        stockFilter: 'all',
+        lastReceiptText: '',
+        scanTarget: 'bill',
+        liveScanner: null,
+        fileScanner: null,
+        isScanning: false,
+        scannerBusy: false,
+        scannerWantOpen: false,
+        lastScannedCode: '',
+        lastScannedAt: 0,
+        audioCtx: null,
+        toastTimer: null
+      };
+
+      const el = function (id) { return document.getElementById(id); };
+
+      /* ==================== SAFE HELPERS ==================== */
+      function esc(str) {
+        return String(str === null || str === undefined ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function num(v, fb) {
+        const n = parseFloat(String(v === null || v === undefined ? '' : v).replace(/,/g, '').trim());
+        return isFinite(n) ? n : (fb || 0);
+      }
+
+      function r2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+
+      function fmtMoney(n) {
+        return num(n, 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtQty(n) {
+        const v = num(n, 0);
+        return Number.isInteger(v) ? String(v) : String(r2(v));
+      }
+
+      function cur() { return STATE.config.CURRENCY || '₹'; }
+
+      function showToast(msg, type) {
+        const t = el('toast');
+        t.textContent = msg;
+        t.className = 'toast show' + (type ? ' ' + type : '');
+        clearTimeout(STATE.toastTimer);
+        STATE.toastTimer = setTimeout(function () { t.className = 'toast'; }, 2800);
+      }
+
+      function setSyncing(busy, label) {
+        el('syncBar').className = busy ? 'sync-bar active' : 'sync-bar';
+        if (label) el('syncLabel').textContent = label;
+      }
+
+      function unlockAudio() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!STATE.audioCtx) STATE.audioCtx = new AC();
+          if (STATE.audioCtx.state === 'suspended') STATE.audioCtx.resume();
+        } catch (e) {}
+      }
+
+      function beep() {
+        try {
+          if (navigator.vibrate) navigator.vibrate(55);
+          unlockAudio();
+          if (!STATE.audioCtx) return;
+          const osc = STATE.audioCtx.createOscillator();
+          const gain = STATE.audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 1050;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(STATE.audioCtx.destination);
+          osc.start();
+          osc.stop(STATE.audioCtx.currentTime + 0.09);
+        } catch (e) {}
+      }
+
+      function normalizeCode(v) {
+        return String(v || '').trim().replace(/\s+/g, '');
+      }
+
+      function buildWaUrl(phoneRaw, text) {
+        let digits = String(phoneRaw || '').replace(/\D/g, '');
+        const cc = String(STATE.config.COUNTRY_CODE || '91').replace(/\D/g, '') || '91';
+        if (digits.length === 11 && digits.charAt(0) === '0') digits = digits.slice(1);
+        if (digits.length === 10) digits = cc + digits;
+        const enc = encodeURIComponent(text || '');
+        return digits ? ('https://wa.me/' + digits + '?text=' + enc) : ('https://wa.me/?text=' + enc);
+      }
+
+      function hasAppsScript() {
+        return typeof google !== 'undefined' && google && google.script && google.script.run;
+      }
+
+      function runGas(fnName, args, onSuccess, onFail) {
+        if (!hasAppsScript()) {
+          showToast('Deploy this inside Google Apps Script to sync with Sheets.', 'err');
+          if (onFail) onFail(new Error('Apps Script runtime missing.'));
+          return;
+        }
+        const runner = google.script.run
+          .withSuccessHandler(function (res) { if (onSuccess) onSuccess(res); })
+          .withFailureHandler(function (err) {
+            const msg = (err && err.message) ? err.message : String(err || 'Server error');
+            showToast(msg, 'err');
+            if (onFail) onFail(err);
+          });
+        if (args && args.length > 0) {
+          runner[fnName].apply(runner, args);
+        } else {
+          runner[fnName]();
+        }
+      }
+
+      /* ==================== DATA SYNC ==================== */
+      function rebuildBarcodeMap() {
+        STATE.barcodeMap = {};
+        for (let i = 0; i < STATE.inventory.length; i++) {
+          const p = STATE.inventory[i];
+          STATE.barcodeMap[normalizeCode(p.barcode)] = p;
+        }
+      }
+
+      function applyConfig() {
+        el('shopNameTitle').textContent = STATE.config.SHOP_NAME || 'RowDesk Store';
+        const c = cur();
+        ['curSym1', 'curSym2', 'curSym3'].forEach(function (id) { el(id).textContent = c; });
+        if (!STATE.taxInitialized) {
+          if (num(STATE.config.DEFAULT_TAX_PCT, 0) > 0) {
+            el('billTaxPct').value = STATE.config.DEFAULT_TAX_PCT;
+          }
+          STATE.taxInitialized = true;
+        }
+        el('stkMin').value = STATE.config.LOW_STOCK_DEFAULT || '5';
+      }
+
+      function loadAllData() {
+        setSyncing(true, 'Syncing...');
+        runGas('getInitialData', [], function (res) {
+          if (!res || !res.ok) {
+            setSyncing(false, 'Sync error');
+            showToast('Could not load data from Sheet.', 'err');
+            return;
+          }
+          STATE.config = res.config || STATE.config;
+          STATE.inventory = res.inventory || [];
+          STATE.sales = res.sales || [];
+          rebuildBarcodeMap();
+          applyConfig();
+          renderStockList();
+          renderHistory();
+          renderBillTotals();
+          setSyncing(false, STATE.inventory.length + ' items synced');
+        }, function () {
+          setSyncing(false, 'Sync failed');
+        });
+      }
+
+      /* ==================== NAVIGATION ==================== */
+      function switchTab(name) {
+        ['bill', 'stock', 'history'].forEach(function (t) {
+          el('tab-' + t).classList.toggle('active', t === name);
+          el('nav-' + t).classList.toggle('active', t === name);
+        });
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      /* ==================== BARCODE SCANNER (LIVE + PHOTO) ==================== */
+      function getScannerFormats() {
+        if (typeof Html5QrcodeSupportedFormats === 'undefined') return undefined;
+        const F = Html5QrcodeSupportedFormats;
+        return [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.ITF, F.QR_CODE].filter(Boolean);
+      }
+
+      function buildScannerConfig() {
+        const cfg = {
+          verbose: false,
+          experimentalFeatures: { useBarCodeDetectorIfSupported: true }
+        };
+        const fmts = getScannerFormats();
+        if (fmts && fmts.length) cfg.formatsToSupport = fmts;
+        return cfg;
+      }
+
+      function onDecodedBarcode(rawText, fromPhoto) {
+        const code = normalizeCode(rawText);
+        if (!code) return;
+
+        const now = Date.now();
+        if (!fromPhoto && code === STATE.lastScannedCode && (now - STATE.lastScannedAt) < 1500) {
+          return;
+        }
+        STATE.lastScannedCode = code;
+        STATE.lastScannedAt = now;
+        beep();
+
+        if (STATE.scanTarget === 'stock') {
+          closeLiveScanner();
+          switchTab('stock');
+          el('stkBarcode').value = code;
+          lookupBarcodeForStock(code);
+        } else {
+          const addedMsg = addBarcodeToCart(code);
+          const lastBox = el('scannerLastScan');
+          lastBox.textContent = addedMsg;
+          lastBox.style.display = 'block';
+          if (fromPhoto) showToast(addedMsg, STATE.barcodeMap[code] ? 'ok' : 'err');
+        }
+      }
+
+      function openLiveScanner(target) {
+        unlockAudio();
+        STATE.scanTarget = target;
+        STATE.scannerWantOpen = true;
+        el('scannerModeTitle').textContent = target === 'stock' ? 'Scan Stock Barcode' : 'Continuous Bill Scan';
+        el('scannerLastScan').style.display = 'none';
+        el('scannerStatus').textContent = 'Starting camera...';
+        el('scannerModal').classList.add('open');
+
+        if (typeof Html5Qrcode === 'undefined') {
+          el('scannerStatus').textContent = 'Scanner library could not load (check internet). Tap Use Photo Scan below.';
+          return;
+        }
+        if (STATE.scannerBusy) {
+          el('scannerStatus').textContent = 'Camera is resetting, please wait a second and tap again.';
+          return;
+        }
+        STATE.scannerBusy = true;
+
+        try {
+          if (!STATE.liveScanner) {
+            STATE.liveScanner = new Html5Qrcode('scannerReader', buildScannerConfig());
+          }
+
+          const startCfg = {
+            fps: 10,
+            aspectRatio: 1.333,
+            qrbox: function (viewW, viewH) {
+              const w = Math.max(50, Math.min(viewW - 16, Math.min(280, Math.floor(viewW * 0.8))));
+              const h = Math.max(50, Math.min(viewH - 16, Math.min(150, Math.floor(viewH * 0.45))));
+              return { width: w, height: h };
+            }
+          };
+
+          STATE.liveScanner.start(
+            { facingMode: 'environment' },
+            startCfg,
+            function (decoded) { onDecodedBarcode(decoded, false); },
+            function () { /* ignore per-frame misses */ }
+          ).then(function () {
+            if (!STATE.scannerWantOpen) {
+              STATE.liveScanner.stop().then(function () {
+                try { STATE.liveScanner.clear(); } catch (e) {}
+                STATE.isScanning = false;
+                STATE.scannerBusy = false;
+              }).catch(function () {
+                STATE.isScanning = false;
+                STATE.scannerBusy = false;
+              });
+              return;
+            }
+            STATE.isScanning = true;
+            STATE.scannerBusy = false;
+            el('scannerStatus').textContent = target === 'bill'
+              ? 'Ready! Scans keep adding items automatically.'
+              : 'Align the product barcode inside the box.';
+          }).catch(function () {
+            STATE.isScanning = false;
+            STATE.scannerBusy = false;
+            el('scannerStatus').textContent = 'Live camera blocked in this browser frame or denied. Tap "Use Photo Scan" below — it works on every phone.';
+          });
+        } catch (err) {
+          STATE.isScanning = false;
+          STATE.scannerBusy = false;
+          el('scannerStatus').textContent = 'Could not start live camera. Tap "Use Photo Scan" below.';
+        }
+      }
+
+      function closeLiveScanner(afterStop) {
+        STATE.scannerWantOpen = false;
+        el('scannerModal').classList.remove('open');
+        if (!STATE.liveScanner || !STATE.isScanning) {
+          if (afterStop) afterStop();
+          return;
+        }
+        STATE.scannerBusy = true;
+        STATE.liveScanner.stop().then(function () {
+          try { STATE.liveScanner.clear(); } catch (e) {}
+          STATE.isScanning = false;
+          STATE.scannerBusy = false;
+          if (afterStop) afterStop();
+        }).catch(function () {
+          STATE.isScanning = false;
+          STATE.scannerBusy = false;
+          if (afterStop) afterStop();
+        });
+      }
+
+      function triggerPhotoScan(target) {
+        unlockAudio();
+        STATE.scanTarget = target;
+        closeLiveScanner();
+        el('photoScanInput').value = '';
+        el('photoScanInput').click();
+      }
+
+      function loadDownscaledCanvas(file, maxDim) {
+        return new Promise(function (resolve) {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = function () {
+            URL.revokeObjectURL(url);
+            const w0 = img.naturalWidth || img.width;
+            const h0 = img.naturalHeight || img.height;
+            const scale = Math.min(1, maxDim / Math.max(w0, h0));
+            const w = Math.max(1, Math.round(w0 * scale));
+            const h = Math.max(1, Math.round(h0 * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+
+            // Prepare a center-cropped version to boost small 1D barcode hits
+            const cropCanvas = document.createElement('canvas');
+            const cw = Math.max(1, Math.round(w * 0.75));
+            const ch = Math.max(1, Math.round(h * 0.6));
+            cropCanvas.width = cw;
+            cropCanvas.height = ch;
+            const cctx = cropCanvas.getContext('2d');
+            cctx.drawImage(
+              canvas,
+              Math.round((w - cw) / 2),
+              Math.round((h - ch) / 2),
+              cw,
+              ch,
+              0,
+              0,
+              cw,
+              ch
+            );
+
+            if (!canvas.toBlob) {
+              resolve({ canvas: canvas, cropCanvas: cropCanvas, file: file, cropFile: null });
+              return;
+            }
+            canvas.toBlob(function (blob) {
+              const resized = blob ? new File([blob], 'scan.jpg', { type: 'image/jpeg' }) : file;
+              cropCanvas.toBlob(function (cblob) {
+                const cropped = cblob ? new File([cblob], 'scan_crop.jpg', { type: 'image/jpeg' }) : null;
+                resolve({ canvas: canvas, cropCanvas: cropCanvas, file: resized, cropFile: cropped });
+              }, 'image/jpeg', 0.94);
+            }, 'image/jpeg', 0.92);
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            resolve({ canvas: null, cropCanvas: null, file: file, cropFile: null });
+          };
+          img.src = url;
+        });
+      }
+
+      function ensureFileScanner() {
+        if (!STATE.fileScanner) {
+          STATE.fileScanner = new Html5Qrcode('fileScannerHidden', buildScannerConfig());
+        }
+        return STATE.fileScanner;
+      }
+
+      function decodeWithHtml5Qrcode(resizedFile, croppedFile, originalFile) {
+        if (typeof Html5Qrcode === 'undefined') {
+          return Promise.reject(new Error('Scanner library not loaded.'));
+        }
+        const scanner = ensureFileScanner();
+        return scanner.scanFile(resizedFile, false)
+          .catch(function () {
+            if (croppedFile) return scanner.scanFile(croppedFile, false);
+            throw new Error('No barcode in full image');
+          })
+          .catch(function () {
+            if (originalFile && originalFile !== resizedFile) {
+              return scanner.scanFile(originalFile, false);
+            }
+            throw new Error('No barcode detected');
+          });
+      }
+
+      function detectNativeBarcode(canvasEl) {
+        const desired = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf', 'qr_code'];
+        if (typeof BarcodeDetector.getSupportedFormats === 'function') {
+          return BarcodeDetector.getSupportedFormats().then(function (supported) {
+            const valid = desired.filter(function (f) { return supported.indexOf(f) >= 0; });
+            return valid.length ? new BarcodeDetector({ formats: valid }).detect(canvasEl) : [];
+          });
+        }
+        return new BarcodeDetector({ formats: desired }).detect(canvasEl);
+      }
+
+      el('photoScanInput').addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        showToast('Reading barcode from photo...');
+
+        loadDownscaledCanvas(file, 1400).then(function (res) {
+          if (res.canvas && 'BarcodeDetector' in window) {
+            return detectNativeBarcode(res.canvas)
+              .then(function (found) {
+                if (found && found.length > 0 && found[0].rawValue) return found[0].rawValue;
+                if (res.cropCanvas) return detectNativeBarcode(res.cropCanvas).then(function (cf) {
+                  if (cf && cf.length > 0 && cf[0].rawValue) return cf[0].rawValue;
+                  throw new Error('Native miss');
+                });
+                throw new Error('Native miss');
+              })
+              .catch(function () {
+                return decodeWithHtml5Qrcode(res.file, res.cropFile, file);
+              });
+          }
+          return decodeWithHtml5Qrcode(res.file, res.cropFile, file);
+        }).then(function (decoded) {
+          onDecodedBarcode(decoded, true);
+        }).catch(function () {
+          showToast('Barcode not read. Hold closer, keep it flat & avoid glare.', 'err');
+        }).finally(function () {
+          el('photoScanInput').value = '';
+        });
+      });
+
+      /* ==================== BILLING / CART ==================== */
+      function addBarcodeToCart(codeRaw) {
+        const code = normalizeCode(codeRaw);
+        const prod = STATE.barcodeMap[code];
+        if (!prod) {
+          showToast('Not in stock: ' + code + ' (add it in Stock tab)', 'err');
+          return 'Not in Stock: ' + code;
+        }
+        addProductObjToCart(prod);
+        const found = STATE.cart.find(function (c) { return c.barcode === prod.barcode; });
+        return 'Added: ' + prod.name + ' (Qty ' + fmtQty(found.qty) + ')';
+      }
+
+      function addProductObjToCart(prod) {
+        const existing = STATE.cart.find(function (c) { return c.barcode === prod.barcode; });
+        if (existing) {
+          existing.qty = r2(existing.qty + 1);
+        } else {
+          STATE.cart.push({
+            barcode: prod.barcode,
+            name: prod.name,
+            unit: prod.unit,
+            price: num(prod.price, 0),
+            qty: 1,
+            maxStock: num(prod.stock, 0)
+          });
+        }
+        renderCart();
+        if (prod.stock <= 0 || (existing && existing.qty > prod.stock)) {
+          showToast('Warning: ' + prod.name + ' stock is ' + fmtQty(prod.stock) + ' ' + prod.unit, 'err');
+        } else {
+          showToast('+1 ' + prod.name, 'ok');
+        }
+      }
+
+      function renderCart() {
+        const box = el('billCartList');
+        const totalUnits = STATE.cart.reduce(function (s, it) { return s + num(it.qty, 0); }, 0);
+        const badge = el('navCartBadge');
+        if (totalUnits > 0) {
+          badge.style.display = 'inline-flex';
+          badge.textContent = fmtQty(totalUnits);
+          el('btnClearCart').style.display = 'inline-flex';
+        } else {
+          badge.style.display = 'none';
+          el('btnClearCart').style.display = 'none';
+        }
+
+        if (STATE.cart.length === 0) {
+          box.innerHTML = '<div class="empty">Scan a barcode or search above to build the bill.</div>';
+          renderBillTotals();
+          return;
+        }
+
+        box.innerHTML = STATE.cart.map(function (item, idx) {
+          const lineAmt = r2(num(item.qty, 0) * num(item.price, 0));
+          return (
+            '<div class="cart-row">' +
+              '<div class="cart-top">' +
+                '<div>' +
+                  '<div class="cart-name">' + esc(item.name) + '</div>' +
+                  '<div class="cart-sub">' + esc(item.barcode) + ' &bull; Stock: ' + fmtQty(item.maxStock) + ' ' + esc(item.unit) + '</div>' +
+                '</div>' +
+                '<button class="btn btn-danger btn-sm" data-act="rm" data-idx="' + idx + '" type="button" style="min-height:30px;padding:0 8px;">&times;</button>' +
+              '</div>' +
+              '<div class="cart-controls">' +
+                '<div class="qty-box">' +
+                  '<button class="qty-btn" data-act="dec" data-idx="' + idx + '" type="button">&minus;</button>' +
+                  '<span class="qty-val num">' + fmtQty(item.qty) + '</span>' +
+                  '<button class="qty-btn" data-act="inc" data-idx="' + idx + '" type="button">+</button>' +
+                '</div>' +
+                '<div class="row-flex" style="gap:5px;">' +
+                  '<span style="font-size:12px;color:var(--muted);">' + esc(cur()) + '</span>' +
+                  '<input class="price-edit num" data-act="price" data-idx="' + idx + '" type="number" min="0" step="0.01" value="' + esc(item.price) + '" />' +
+                '</div>' +
+                '<div class="num" style="font-weight:800;min-width:72px;text-align:right;">' + esc(cur()) + fmtMoney(lineAmt) + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        renderBillTotals();
+      }
+
+      function computeBillTotals() {
+        let subtotal = 0;
+        STATE.cart.forEach(function (it) {
+          subtotal = r2(subtotal + r2(num(it.qty, 0) * num(it.price, 0)));
+        });
+        const discount = Math.min(subtotal, Math.max(0, r2(num(el('billDiscountVal').value, 0))));
+        const taxable = r2(subtotal - discount);
+        const taxPct = Math.max(0, Math.min(100, r2(num(el('billTaxPct').value, 0))));
+        const taxAmount = r2(taxable * (taxPct / 100));
+        const grandTotal = r2(taxable + taxAmount);
+        return { subtotal: subtotal, discount: discount, taxPct: taxPct, taxAmount: taxAmount, grandTotal: grandTotal };
+      }
+
+      function renderBillTotals() {
+        const t = computeBillTotals();
+        const c = cur();
+        el('billSubtotal').textContent = c + fmtMoney(t.subtotal);
+        el('billDiscountShow').textContent = '-' + c + fmtMoney(t.discount);
+        el('billTaxShow').textContent = c + fmtMoney(t.taxAmount);
+        el('billGrandTotal').textContent = c + fmtMoney(t.grandTotal);
+        el('billItemHint').textContent = STATE.cart.length ? (STATE.cart.length + ' item(s)') : 'Ready';
+      }
+
+      function renderBillSuggestions(query) {
+        const box = el('billSuggest');
+        const q = String(query || '').trim().toLowerCase();
+        if (!q) { box.style.display = 'none'; return; }
+
+        const matches = STATE.inventory.filter(function (p) {
+          return p.name.toLowerCase().indexOf(q) >= 0 ||
+            p.barcode.toLowerCase().indexOf(q) >= 0 ||
+            p.category.toLowerCase().indexOf(q) >= 0;
+        }).slice(0, 8);
+
+        if (matches.length === 0) {
+          box.innerHTML = '<div class="empty" style="padding:10px;">No matching items in Stock.</div>';
+          box.style.display = 'block';
+          return;
+        }
+        box.innerHTML = matches.map(function (p) {
+          return (
+            '<div class="suggest-item" data-code="' + esc(p.barcode) + '">' +
+              '<div>' +
+                '<div class="s-name">' + esc(p.name) + '</div>' +
+                '<div class="s-meta">' + esc(p.barcode) + ' &bull; Stock: ' + fmtQty(p.stock) + ' ' + esc(p.unit) + '</div>' +
+              '</div>' +
+              '<div class="s-price num">' + esc(cur()) + fmtMoney(p.price) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+        box.style.display = 'block';
+      }
+
+      function handleCheckout() {
+        if (STATE.cart.length === 0) {
+          showToast('Add at least one item to the bill.', 'err');
+          return;
+        }
+        const btn = el('btnCheckout');
+        btn.disabled = true;
+        btn.textContent = 'Saving Bill...';
+        setSyncing(true, 'Saving bill...');
+
+        const payload = {
+          items: STATE.cart.map(function (it) {
+            return { barcode: it.barcode, name: it.name, unit: it.unit, qty: it.qty, price: it.price };
+          }),
+          customerName: el('billCustName').value.trim(),
+          customerPhone: el('billCustPhone').value.trim(),
+          paymentMode: el('billPayMode').value,
+          discount: num(el('billDiscountVal').value, 0),
+          taxPct: num(el('billTaxPct').value, 0)
+        };
+
+        runGas('completeSale', [payload], function (res) {
+          btn.disabled = false;
+          btn.textContent = 'Save Bill & Ready WhatsApp Receipt';
+          setSyncing(false, 'Bill saved: ' + res.sale.billNo);
+
+          if (res.inventory) {
+            STATE.inventory = res.inventory;
+            rebuildBarcodeMap();
+            renderStockList();
+          }
+          STATE.sales.unshift(res.sale);
+          renderHistory();
+
+          STATE.cart = [];
+          el('billCustName').value = '';
+          el('billCustPhone').value = '';
+          el('billDiscountVal').value = '0';
+          renderCart();
+
+          openReceiptModal(res.sale.billNo, res.receiptText, res.sale.customerPhone);
+        }, function () {
+          btn.disabled = false;
+          btn.textContent = 'Save Bill & Ready WhatsApp Receipt';
+          setSyncing(false, 'Save failed');
+        });
+      }
+
+      function openReceiptModal(billNo, text, phone) {
+        STATE.lastReceiptText = text;
+        el('rcptBillNo').textContent = billNo;
+        el('rcptPreview').textContent = text;
+        el('rcptPhoneEdit').value = phone || '';
+        el('rcptWaLink').href = buildWaUrl(phone || '', text);
+        el('receiptModal').classList.add('open');
+      }
+
+      /* ==================== STOCK / INVENTORY ==================== */
+      function lookupBarcodeForStock(codeRaw) {
+        const code = normalizeCode(codeRaw);
+        const banner = el('stkBanner');
+        if (!code) { banner.style.display = 'none'; return; }
+
+        const prod = STATE.barcodeMap[code];
+        if (prod) {
+          el('stkFormTitle').textContent = 'Restock / Edit Item';
+          el('stkName').value = prod.name;
+          el('stkCategory').value = prod.category;
+          el('stkUnit').value = prod.unit;
+          el('stkCost').value = prod.cost;
+          el('stkPrice').value = prod.price;
+          el('stkMin').value = prod.min;
+          el('stkQty').value = '1';
+          el('stkQtyLabel').textContent = 'Qty to Add (Now: ' + fmtQty(prod.stock) + ' ' + prod.unit + ')';
+          el('stkModeWrap').style.display = 'block';
+          el('stkMode').value = 'add_stock';
+          banner.className = 'banner';
+          banner.textContent = 'Found in Stock: ' + prod.name + ' (' + fmtQty(prod.stock) + ' ' + prod.unit + ' available)';
+          banner.style.display = 'block';
+          el('btnSaveProduct').textContent = 'Update & Restock Item';
+        } else {
+          el('stkFormTitle').textContent = 'Add New Product';
+          el('stkName').value = '';
+          el('stkCost').value = '';
+          el('stkPrice').value = '';
+          el('stkQty').value = '1';
+          el('stkQtyLabel').textContent = 'Opening Stock Qty';
+          el('stkModeWrap').style.display = 'none';
+          banner.className = 'banner new';
+          banner.textContent = 'New barcode! Enter details below to save to Stock.';
+          banner.style.display = 'block';
+          el('btnSaveProduct').textContent = 'Save New Product';
+          el('stkName').focus();
+        }
+      }
+
+      function resetStockForm() {
+        el('stkFormTitle').textContent = 'Add / Restock Product';
+        el('stkBarcode').value = '';
+        el('stkName').value = '';
+        el('stkCategory').value = '';
+        el('stkCost').value = '';
+        el('stkPrice').value = '';
+        el('stkQty').value = '1';
+        el('stkMin').value = STATE.config.LOW_STOCK_DEFAULT || '5';
+        el('stkQtyLabel').textContent = 'Opening Stock Qty';
+        el('stkModeWrap').style.display = 'none';
+        el('stkMode').value = 'add_stock';
+        el('stkBanner').style.display = 'none';
+        el('btnSaveProduct').textContent = 'Save Product to Stock';
+      }
+
+      function handleSaveProduct() {
+        const name = el('stkName').value.trim();
+        const priceVal = el('stkPrice').value.trim();
+        if (!name) { showToast('Enter a product name.', 'err'); el('stkName').focus(); return; }
+        if (priceVal === '' || num(priceVal, -1) < 0) { showToast('Enter a valid selling price.', 'err'); el('stkPrice').focus(); return; }
+
+        const code = normalizeCode(el('stkBarcode').value);
+        const exists = code && !!STATE.barcodeMap[code];
+        const mode = exists ? el('stkMode').value : 'new';
+
+        const btn = el('btnSaveProduct');
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+        setSyncing(true, 'Saving product...');
+
+        const payload = {
+          barcode: code,
+          name: name,
+          category: el('stkCategory').value.trim() || 'General',
+          unit: el('stkUnit').value,
+          cost: num(el('stkCost').value, 0),
+          price: num(priceVal, 0),
+          qty: num(el('stkQty').value, 0),
+          min: num(el('stkMin').value, 5),
+          mode: mode
+        };
+
+        runGas('saveProduct', [payload], function (res) {
+          btn.disabled = false;
+          setSyncing(false, 'Saved');
+          showToast(res.message || 'Saved!', 'ok');
+
+          const saved = res.product;
+          const idx = STATE.inventory.findIndex(function (p) { return p.barcode === saved.barcode; });
+          if (idx >= 0) STATE.inventory[idx] = saved;
+          else STATE.inventory.push(saved);
+
+          rebuildBarcodeMap();
+          renderStockList();
+          resetStockForm();
+        }, function () {
+          btn.disabled = false;
+          btn.textContent = exists ? 'Update & Restock Item' : 'Save Product to Stock';
+          setSyncing(false, 'Save failed');
+        });
+      }
+
+      function renderStockList() {
+        let lowCount = 0;
+        let outCount = 0;
+        STATE.inventory.forEach(function (p) {
+          if (p.stock <= 0) outCount++;
+          else if (p.stock <= p.min) lowCount++;
+        });
+        el('stkStatsTotal').textContent = String(STATE.inventory.length);
+        el('stkStatsLow').textContent = String(lowCount);
+        el('stkStatsOut').textContent = String(outCount);
+
+        const q = el('stkSearch').value.trim().toLowerCase();
+        const filtered = STATE.inventory.filter(function (p) {
+          if (STATE.stockFilter === 'low' && !(p.stock > 0 && p.stock <= p.min)) return false;
+          if (STATE.stockFilter === 'out' && !(p.stock <= 0)) return false;
+          if (!q) return true;
+          return p.name.toLowerCase().indexOf(q) >= 0 ||
+            p.barcode.toLowerCase().indexOf(q) >= 0 ||
+            p.category.toLowerCase().indexOf(q) >= 0;
+        }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+
+        const box = el('stkList');
+        if (filtered.length === 0) {
+          box.innerHTML = '<div class="empty">No items match this view. Scan a barcode above to add stock!</div>';
+          return;
+        }
+
+        box.innerHTML = filtered.map(function (p) {
+          const bClass = p.stock <= 0 ? 'b-out' : (p.stock <= p.min ? 'b-low' : 'b-ok');
+          const bLabel = p.stock <= 0 ? 'Out: ' + fmtQty(p.stock) : fmtQty(p.stock) + ' ' + esc(p.unit);
+          return (
+            '<div class="inv-item">' +
+              '<div class="inv-head">' +
+                '<div>' +
+                  '<div class="inv-title">' + esc(p.name) + '</div>' +
+                  '<div class="inv-code">' + esc(p.barcode) + ' &bull; ' + esc(p.category) + ' &bull; ' + esc(cur()) + fmtMoney(p.price) + '</div>' +
+                '</div>' +
+                '<span class="badge ' + bClass + ' num">' + bLabel + '</span>' +
+              '</div>' +
+              '<div class="inv-actions">' +
+                '<div class="row-flex" style="gap:6px;">' +
+                  '<button class="btn btn-outline btn-sm" data-sact="dec" data-code="' + esc(p.barcode) + '" type="button">-1</button>' +
+                  '<button class="btn btn-outline btn-sm" data-sact="inc" data-code="' + esc(p.barcode) + '" type="button">+1</button>' +
+                  '<button class="btn btn-outline btn-sm" data-sact="edit" data-code="' + esc(p.barcode) + '" type="button">Edit</button>' +
+                '</div>' +
+                '<button class="btn btn-danger btn-sm" data-sact="del" data-code="' + esc(p.barcode) + '" type="button">Archive</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function exportStockCsv() {
+        if (STATE.inventory.length === 0) {
+          showToast('Inventory is empty.', 'err');
+          return;
+        }
+        const headers = ['Barcode', 'Name', 'Category', 'Unit', 'CostPrice', 'SellPrice', 'StockQty', 'MinStock', 'UpdatedAt'];
+        const csvCell = function (v) {
+          const s = String(v === null || v === undefined ? '' : v);
+          if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+          return s;
+        };
+        const lines = [headers.join(',')];
+        STATE.inventory.forEach(function (p) {
+          lines.push([p.barcode, p.name, p.category, p.unit, p.cost, p.price, p.stock, p.min, p.updatedAt].map(csvCell).join(','));
+        });
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'RowDesk_Stock_' + new Date().toISOString().slice(0, 10) + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast('CSV exported!', 'ok');
+      }
+
+      /* ==================== BILL HISTORY ==================== */
+      function renderHistory() {
+        let total = 0;
+        STATE.sales.forEach(function (s) { total = r2(total + num(s.grandTotal, 0)); });
+        el('histTodayCount').textContent = String(STATE.sales.length);
+        el('histTodayTotal').textContent = cur() + fmtMoney(total);
+
+        const q = el('histSearch').value.trim().toLowerCase();
+        const filtered = STATE.sales.filter(function (s) {
+          if (!q) return true;
+          return s.billNo.toLowerCase().indexOf(q) >= 0 ||
+            s.customerName.toLowerCase().indexOf(q) >= 0 ||
+            s.customerPhone.toLowerCase().indexOf(q) >= 0 ||
+            s.itemsSummary.toLowerCase().indexOf(q) >= 0;
+        });
+
+        const box = el('histList');
+        if (filtered.length === 0) {
+          box.innerHTML = '<div class="empty">No matching bills found.</div>';
+          return;
+        }
+        box.innerHTML = filtered.map(function (s) {
+          return (
+            '<div class="hist-item">' +
+              '<div class="hist-head">' +
+                '<div><strong>' + esc(s.billNo) + '</strong> <span style="font-size:12px;color:var(--muted);">&bull; ' + esc(s.dateTime) + '</span></div>' +
+                '<div class="hist-amt num">' + esc(cur()) + fmtMoney(s.grandTotal) + '</div>' +
+              '</div>' +
+              '<div class="hist-summary">' +
+                (s.customerName ? esc(s.customerName) + ' &bull; ' : '') +
+                esc(s.paymentMode) + ' &bull; ' + esc(s.itemsSummary) +
+              '</div>' +
+              '<button class="btn btn-wa btn-sm" data-bill="' + esc(s.billNo) + '" type="button">View / Send WhatsApp</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /* ==================== EVENT BINDINGS ==================== */
+      el('nav-bill').addEventListener('click', function () { switchTab('bill'); });
+      el('nav-stock').addEventListener('click', function () { switchTab('stock'); });
+      el('nav-history').addEventListener('click', function () { switchTab('history'); });
+      el('btnRefresh').addEventListener('click', loadAllData);
+
+      // Scanner buttons
+      el('btnBillLiveScan').addEventListener('click', function () { openLiveScanner('bill'); });
+      el('btnBillPhotoScan').addEventListener('click', function () { triggerPhotoScan('bill'); });
+      el('btnStkLiveScan').addEventListener('click', function () { openLiveScanner('stock'); });
+      el('btnStkPhotoScan').addEventListener('click', function () { triggerPhotoScan('stock'); });
+      el('btnCloseScanner').addEventListener('click', function () { closeLiveScanner(); });
+      el('btnPhotoFallbackInModal').addEventListener('click', function () {
+        unlockAudio();
+        closeLiveScanner();
+      });
+
+      // Billing input & suggestions
+      el('billBarcodeInput').addEventListener('input', function (e) {
+        renderBillSuggestions(e.target.value);
+      });
+      el('billBarcodeInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const val = normalizeCode(e.target.value);
+          if (!val) return;
+          if (STATE.barcodeMap[val]) {
+            addBarcodeToCart(val);
+            e.target.value = '';
+            el('billSuggest').style.display = 'none';
+          } else {
+            renderBillSuggestions(val);
+          }
+        }
+      });
+      el('btnBillAddManual').addEventListener('click', function () {
+        const val = normalizeCode(el('billBarcodeInput').value);
+        if (!val) return;
+        if (STATE.barcodeMap[val]) {
+          addBarcodeToCart(val);
+          el('billBarcodeInput').value = '';
+          el('billSuggest').style.display = 'none';
+        } else {
+          renderBillSuggestions(val);
+          showToast('Tap a matching product from the list below.', '');
+        }
+      });
+      el('billSuggest').addEventListener('click', function (e) {
+        const row = e.target.closest('.suggest-item');
+        if (!row) return;
+        const code = row.getAttribute('data-code');
+        addBarcodeToCart(code);
+        el('billBarcodeInput').value = '';
+        el('billSuggest').style.display = 'none';
+      });
+
+      // Cart interactions
+      el('billCartList').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        const act = btn.getAttribute('data-act');
+        const idx = parseInt(btn.getAttribute('data-idx'), 10);
+        if (!STATE.cart[idx]) return;
+        if (act === 'inc') STATE.cart[idx].qty = r2(STATE.cart[idx].qty + 1);
+        else if (act === 'dec') {
+          STATE.cart[idx].qty = r2(STATE.cart[idx].qty - 1);
+          if (STATE.cart[idx].qty <= 0) STATE.cart.splice(idx, 1);
+        } else if (act === 'rm') STATE.cart.splice(idx, 1);
+        renderCart();
+      });
+      el('billCartList').addEventListener('change', function (e) {
+        if (e.target.getAttribute('data-act') === 'price') {
+          const idx = parseInt(e.target.getAttribute('data-idx'), 10);
+          if (STATE.cart[idx]) {
+            STATE.cart[idx].price = Math.max(0, r2(num(e.target.value, 0)));
+            renderCart();
+          }
+        }
+      });
+      el('btnClearCart').addEventListener('click', function () {
+        STATE.cart = [];
+        renderCart();
+      });
+      el('billDiscountVal').addEventListener('input', renderBillTotals);
+      el('billTaxPct').addEventListener('input', renderBillTotals);
+      el('btnCheckout').addEventListener('click', handleCheckout);
+
+      // Stock form & list
+      el('stkBarcode').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          lookupBarcodeForStock(e.target.value);
+        }
+      });
+      el('btnStkLookup').addEventListener('click', function () {
+        lookupBarcodeForStock(el('stkBarcode').value);
+      });
+      el('stkMode').addEventListener('change', function (e) {
+        const code = normalizeCode(el('stkBarcode').value);
+        const p = STATE.barcodeMap[code];
+        const unit = p ? p.unit : 'pcs';
+        el('stkQtyLabel').textContent = e.target.value === 'set_stock'
+          ? 'Exact Stock Count (' + unit + ')'
+          : 'Qty to Add (Now: ' + (p ? fmtQty(p.stock) : '0') + ' ' + unit + ')';
+      });
+      el('btnStkReset').addEventListener('click', resetStockForm);
+      el('btnSaveProduct').addEventListener('click', handleSaveProduct);
+      el('stkSearch').addEventListener('input', renderStockList);
+      el('btnExportCsv').addEventListener('click', exportStockCsv);
+      el('stkFilterChips').addEventListener('click', function (e) {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        STATE.stockFilter = chip.getAttribute('data-filter');
+        Array.prototype.forEach.call(el('stkFilterChips').children, function (c) {
+          c.classList.toggle('active', c === chip);
+        });
+        renderStockList();
+      });
+
+      el('stkList').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-sact]');
+        if (!btn) return;
+        const act = btn.getAttribute('data-sact');
+        const code = btn.getAttribute('data-code');
+        const prod = STATE.barcodeMap[code];
+        if (!prod) return;
+
+        if (act === 'edit') {
+          el('stkBarcode').value = code;
+          lookupBarcodeForStock(code);
+          el('stkMode').value = 'set_stock';
+          el('stkQty').value = fmtQty(prod.stock);
+          el('stkQtyLabel').textContent = 'Exact Stock Count (' + prod.unit + ')';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (act === 'inc' || act === 'dec') {
+          const delta = act === 'inc' ? 1 : -1;
+          btn.disabled = true;
+          setSyncing(true, 'Updating stock...');
+          runGas('quickAdjustStock', [code, delta, 'Quick ' + (delta > 0 ? '+1' : '-1')], function (res) {
+            const idx = STATE.inventory.findIndex(function (p) { return p.barcode === code; });
+            if (idx >= 0) STATE.inventory[idx] = res.product;
+            rebuildBarcodeMap();
+            renderStockList();
+            setSyncing(false, 'Updated');
+          }, function () {
+            btn.disabled = false;
+            setSyncing(false, 'Update failed');
+          });
+        } else if (act === 'del') {
+          btn.disabled = true;
+          setSyncing(true, 'Archiving...');
+          runGas('deleteProduct', [code], function () {
+            STATE.inventory = STATE.inventory.filter(function (p) { return p.barcode !== code; });
+            rebuildBarcodeMap();
+            renderStockList();
+            setSyncing(false, 'Archived');
+            showToast('Archived: ' + prod.name, 'ok');
+          }, function () {
+            btn.disabled = false;
+            setSyncing(false, 'Archive failed');
+          });
+        }
+      });
+
+      // History
+      el('histSearch').addEventListener('input', renderHistory);
+      el('histList').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-bill]');
+        if (!btn) return;
+        const billNo = btn.getAttribute('data-bill');
+        btn.disabled = true;
+        setSyncing(true, 'Loading bill...');
+        runGas('getBillDetails', [billNo], function (res) {
+          btn.disabled = false;
+          setSyncing(false, 'Ready');
+          openReceiptModal(res.sale.billNo, res.receiptText, res.sale.customerPhone);
+        }, function () {
+          btn.disabled = false;
+          setSyncing(false, 'Load failed');
+        });
+      });
+
+      // Receipt modal controls
+      el('rcptPhoneEdit').addEventListener('input', function (e) {
+        el('rcptWaLink').href = buildWaUrl(e.target.value, STATE.lastReceiptText);
+      });
+      el('btnCloseReceipt').addEventListener('click', function () {
+        el('receiptModal').classList.remove('open');
+      });
+      el('btnCopyReceipt').addEventListener('click', function () {
+        const txt = STATE.lastReceiptText;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showToast('Receipt copied!', 'ok');
+          }).catch(function () { fallbackCopy(txt); });
+        } else {
+          fallbackCopy(txt);
+        }
+      });
+      function fallbackCopy(txt) {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); showToast('Receipt copied!', 'ok'); }
+        catch (e) { showToast('Copy failed — long press text above.', 'err'); }
+        document.body.removeChild(ta);
+      }
+      el('btnPrintReceipt').addEventListener('click', function () {
+        el('printArea').textContent = STATE.lastReceiptText;
+        window.print();
+      });
+
+      /* ==================== BOOT ==================== */
+      loadAllData();
+    })();
+  </script>
+</body>
+</html>
+Displaying Index.html.
